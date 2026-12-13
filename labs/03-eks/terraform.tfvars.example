@@ -1,0 +1,5 @@
+aws_region        = "us-east-1"
+project_name      = "tfclass"
+environment       = "eks"
+admin_cidr        = "203.0.113.10/32" # Replace with instructor/student public IPv4 /32
+node_instance_type = "t3.small" # Confirm quotas and regional availability
