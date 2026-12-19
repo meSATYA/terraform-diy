@@ -4,6 +4,9 @@
 
 **Requires:** Steps 04 and 07
 
+**Important:** Do not run Terraform from the `steps/` folder. Copy this `.tf` file into the lab's `student-workspace` and run Terraform there. The workspace contains the provider and variable declarations this resource needs.
+
+
 From your `student-workspace` directory, copy this component file:
 
 ```bash
