@@ -1,45 +1,63 @@
-# Lab 01 — AWS foundation
+# Lab 01 — AWS resources, one step at a time
 
-## Concepts
+Build the foundation one resource at a time. Each numbered step adds one Terraform component file to the **same workspace and state**. Run Terraform from `student-workspace`, not from the `steps/` directories. Add files in order, and run a plan before each apply.
 
-Provider and version constraints, lock file, variables, validation, locals, data sources, resource references, `for_each`, implicit dependencies, outputs, default tags, IAM trust, security groups, routes, S3 security, and plan review.
+## Start the persistent workspace
 
-## Before init
-
-From this folder in Bash, export `AWS_REGION`. EC2 instance-role credentials work automatically; set `AWS_PROFILE` only if you intentionally use a named profile. Copy `terraform.tfvars.example` to `terraform.tfvars`, ensure `aws_region` matches `$AWS_REGION`, replace `ssh_cidr` with your public IPv4 `/32`, and choose a project name unique to your cohort. Then run `bash ../../scripts/preflight.sh` (optionally pass the expected account ID as the first argument). Keep `.tfvars` out of Git if it contains private values. Check `aws sts get-caller-identity` and two available AZs.
-
-## Run
+From the repository root:
 
 ```bash
-terraform fmt -recursive
+cp -a labs/01-foundation/starter labs/01-foundation/student-workspace
+cd labs/01-foundation/student-workspace
+cp terraform.tfvars.example terraform.tfvars
 terraform init
-terraform validate
-terraform plan -out=tfplan
-terraform show tfplan
-terraform apply tfplan
-terraform output
 ```
 
-Expected resources: one VPC, two public subnets in available AZs, an Internet Gateway, public route table and associations, a web security group, one small EC2 instance, an EC2 IAM role/profile, a random-suffixed encrypted/versioned private S3 bucket, and an ECR repository. There are no NAT gateways. The instance can reach the internet through the IGW; the SSH ingress is limited to the supplied CIDR. For class, HTTP is open to the internet to make the web response visible; destroy promptly.
+Set a unique lowercase `project_name` before applying; IAM role and instance-profile names use this value. Use the EC2 instance role for AWS credentials. The AWS provider reads the region from `terraform.tfvars`. Keep running Terraform commands from `student-workspace`; its `.terraform/` directory, lock file, and state preserve the same Terraform root.
 
-Use `terraform state list`, `terraform state show aws_vpc.training`, and the AWS console to connect resource addresses to cloud objects. Change one tag and run plan again. Remove the resource block only in a disposable copy and inspect destroy actions. Do not run `terraform destroy` until students can identify the target resources and account.
+## Progressive steps
+
+| Step | Add this component | Requires |
+|---|---|---|
+| 01 | [VPC](steps/01-vpc/README.md) | Starter only |
+| 02 | [Available AZ data source](steps/02-availability-zones/README.md) | VPC |
+| 03 | [Public subnet A](steps/03-subnet-a/README.md) | VPC, AZ lookup |
+| 04 | [Public subnet B](steps/04-subnet-b/README.md) | VPC, AZ lookup |
+| 05 | [Internet Gateway](steps/05-internet-gateway/README.md) | VPC |
+| 06 | [Public route table](steps/06-route-table/README.md) | VPC |
+| 07 | [Default route](steps/07-default-route/README.md) | Gateway, route table |
+| 08 | [Subnet A association](steps/08-associate-subnet-a/README.md) | Subnet A, route table |
+| 09 | [Subnet B association](steps/09-associate-subnet-b/README.md) | Subnet B, route table |
+| 10 | [Security group](steps/10-security-group/README.md) | VPC; set ssh_cidr first |
+| 11 | [EC2 IAM role](steps/11-iam-role/README.md) | None |
+| 12 | [SSM policy attachment](steps/12-ssm-policy/README.md) | IAM role |
+| 13 | [Instance profile](steps/13-instance-profile/README.md) | IAM role and policy attachment |
+| 14 | [Amazon Linux AMI lookup](steps/14-ami-lookup/README.md) | Starter only |
+| 15 | [EC2 instance](steps/15-ec2-instance/README.md) | Subnet A, security group, profile, AMI lookup |
+| 16 | [Random suffix](steps/16-random-suffix/README.md) | Starter random provider |
+| 17 | [S3 bucket](steps/17-s3-bucket/README.md) | Random suffix |
+| 18 | [S3 versioning](steps/18-s3-versioning/README.md) | S3 bucket |
+| 19 | [S3 encryption](steps/19-s3-encryption/README.md) | S3 bucket |
+| 20 | [S3 public-access block](steps/20-s3-public-access/README.md) | S3 bucket |
+| 21 | [ECR repository](steps/21-ecr-repository/README.md) | Random suffix |
+
+For each step, read its `README.md`, then copy its single `.tf` file into `student-workspace`. Example from the workspace directory:
+
+```bash
+cp ../steps/01-vpc/vpc.tf .
+terraform plan
+terraform apply
+```
+
+Review the plan before every apply. Continue with `../steps/02-availability-zones/availability-zones.tf`, then proceed in numeric order. If a plan fails, stop and resolve it before adding the next component.
 
 ## Cleanup
 
-ECR is a disposable classroom repository and Terraform deletes its images when the repository is destroyed. S3 object versions must be removed before bucket teardown. Then run:
+The final S3 bucket has versioning enabled and refuses force deletion. Remove every object version first if you uploaded anything. The ECR repository removes images on destroy. From the same workspace:
 
 ```bash
 terraform destroy
 ```
 
-Use the actual repository name from `terraform output` if project/environment differs. Confirm the plan lists only lab resources before typing `yes`. S3 has `force_destroy = false`; remove objects/versions from the console or CLI before destroying if students uploaded any. In the base exercise the bucket is empty, so Terraform can remove it.
-
-
-
-
-
-
-
-
-
+Read the destroy plan, confirm it contains only this lab, and then remove the local workspace if desired. Do not delete the state before destroying the resources.
 

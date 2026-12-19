@@ -1,10 +1,13 @@
-# Terraform AWS classroom module
+# Learn Terraform with AWS
 
-Start with [course/README.md](course/README.md) for the learning path. The project scripts and runbooks use Bash for Ubuntu EC2. Run `bash scripts/bootstrap-ubuntu.sh` once, then set the lab tfvars and run `bash ../../scripts/preflight.sh` from the AWS lab directory. Follow the reliability checklist. The instructor schedule, exercises, and recovery notes are in [course/instructor-guide.md](course/instructor-guide.md).
+Use the [course guide](course/README.md) to get started and follow the labs in order. The labs use plain Terraform configuration files. Run `terraform init` once in each workspace, then use `terraform plan` and `terraform apply` after each incremental resource. On an Ubuntu EC2 instance, attach an IAM instance profile so the AWS provider can get credentials without access keys.
 
-Run [Lab 00](labs/00-basics/README.md) for the Terraform workflow without cloud resources. Then run [Lab 01](labs/01-foundation/README.md) for VPC, subnets, routes, security groups, EC2, IAM, S3, and ECR. [Lab 02](labs/02-application/README.md) covers advanced Terraform patterns. [Lab 03](labs/03-eks/README.md) is the optional EKS lab.
+Start with [Lab 00](labs/00-basics/README.md) to practice Terraform without creating cloud resources. Then follow [Lab 01](labs/01-foundation/README.md) to build a VPC, subnets, routes, IAM, EC2, S3, and ECR one component at a time. Continue with [Lab 02](labs/02-application/README.md) for advanced Terraform patterns. [Lab 03](labs/03-eks/README.md) is an optional EKS lab.
 
 The 11-slide visual presentation is available in the presentation viewer as **Terraform on AWS: Foundations to EKS**. Export it from the viewer as a PowerPoint file when needed.
+
+
+
 
 
 

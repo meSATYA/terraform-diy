@@ -1,0 +1,15 @@
+# 16-random-suffix — Random Suffix
+
+**Adds:** A random ID helps avoid collisions in globally unique S3 names and ECR names.
+
+**Requires:** Starter random provider
+
+From your `student-workspace` directory, copy this component file:
+
+```bash
+cp ../steps/16-random-suffix/random-suffix.tf .
+terraform plan
+terraform apply
+```
+
+Read the plan before applying. Continue to the next numbered step only after this step succeeds.

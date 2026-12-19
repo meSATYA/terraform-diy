@@ -1,0 +1,3 @@
+aws_region  = "us-east-1"
+project_name = "tfclass-student1"
+environment = "eks"

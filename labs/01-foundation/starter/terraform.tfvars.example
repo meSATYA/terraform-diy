@@ -1,0 +1,5 @@
+aws_region   = "us-east-1"
+project_name = "tfclass-student1"
+environment  = "student"
+vpc_cidr     = "10.42.0.0/16"
+instance_type = "t3.micro"
