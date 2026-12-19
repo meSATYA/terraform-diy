@@ -9,4 +9,6 @@ override.tf
 override.tf.json
 
 tfplan
+labs/01-foundation/step-*.tf
+labs/02-eks/step-*.tf
 

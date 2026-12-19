@@ -1,63 +1,54 @@
-# Lab 01 — AWS resources, one step at a time
+# Lab 01 — AWS foundation, one resource at a time
 
-Build the foundation one resource at a time. Each numbered step adds one Terraform component file to the **same workspace and state**. Run Terraform from `student-workspace`, not from the `steps/` directories. Add files in order, and run a plan before each apply.
+Build a small AWS environment incrementally. All Terraform files for this lab live in this folder. The resource files end in `.tf.example`, so Terraform ignores them until you activate a step by copying its file to `.tf`. Run Terraform commands from this folder.
 
-## Start the persistent workspace
+## Start the lab
 
 From the repository root:
 
 ```bash
-cp -a labs/01-foundation/starter labs/01-foundation/student-workspace
-cd labs/01-foundation/student-workspace
+cd labs/01-foundation
 cp terraform.tfvars.example terraform.tfvars
+```
+
+Set a unique lowercase `project_name` in `terraform.tfvars`. The AWS provider reads the region from that file. Use an EC2 instance role for AWS credentials; do not put access keys in Terraform files.
+
+Initialize the provider once:
+
+```bash
 terraform init
 ```
 
-Set a unique lowercase `project_name` before applying; IAM role and instance-profile names use this value. Use the EC2 instance role for AWS credentials. The AWS provider reads the region from `terraform.tfvars`. Keep running Terraform commands from `student-workspace`; its `.terraform/` directory, lock file, and state preserve the same Terraform root.
+## Add resources in order
 
-## Progressive steps
+For each step, open its guide, copy the `.tf.example` file to the `.tf` filename shown there, then run `terraform plan` and `terraform apply` from this folder. Keep the active `.tf` files in place as you continue. Terraform will then plan the accumulated configuration.
 
-| Step | Add this component | Requires |
+| Step | Component | Requires |
 |---|---|---|
-| 01 | [VPC](steps/01-vpc/README.md) | Starter only |
-| 02 | [Available AZ data source](steps/02-availability-zones/README.md) | VPC |
-| 03 | [Public subnet A](steps/03-subnet-a/README.md) | VPC, AZ lookup |
-| 04 | [Public subnet B](steps/04-subnet-b/README.md) | VPC, AZ lookup |
-| 05 | [Internet Gateway](steps/05-internet-gateway/README.md) | VPC |
-| 06 | [Public route table](steps/06-route-table/README.md) | VPC |
-| 07 | [Default route](steps/07-default-route/README.md) | Gateway, route table |
-| 08 | [Subnet A association](steps/08-associate-subnet-a/README.md) | Subnet A, route table |
-| 09 | [Subnet B association](steps/09-associate-subnet-b/README.md) | Subnet B, route table |
-| 10 | [Security group](steps/10-security-group/README.md) | VPC; set ssh_cidr first |
-| 11 | [EC2 IAM role](steps/11-iam-role/README.md) | None |
-| 12 | [SSM policy attachment](steps/12-ssm-policy/README.md) | IAM role |
-| 13 | [Instance profile](steps/13-instance-profile/README.md) | IAM role and policy attachment |
-| 14 | [Amazon Linux AMI lookup](steps/14-ami-lookup/README.md) | Starter only |
-| 15 | [EC2 instance](steps/15-ec2-instance/README.md) | Subnet A, security group, profile, AMI lookup |
-| 16 | [Random suffix](steps/16-random-suffix/README.md) | Starter random provider |
-| 17 | [S3 bucket](steps/17-s3-bucket/README.md) | Random suffix |
-| 18 | [S3 versioning](steps/18-s3-versioning/README.md) | S3 bucket |
-| 19 | [S3 encryption](steps/19-s3-encryption/README.md) | S3 bucket |
-| 20 | [S3 public-access block](steps/20-s3-public-access/README.md) | S3 bucket |
-| 21 | [ECR repository](steps/21-ecr-repository/README.md) | Random suffix |
+| 01 | [VPC](step-01-vpc.md) | Lab files |
+| 02 | [Available AZ data source](step-02-availability-zones.md) | VPC |
+| 03 | [Public subnet A](step-03-subnet-a.md) | VPC, AZ lookup |
+| 04 | [Public subnet B](step-04-subnet-b.md) | VPC, AZ lookup |
+| 05 | [Internet Gateway](step-05-internet-gateway.md) | VPC |
+| 06 | [Public route table](step-06-route-table.md) | VPC |
+| 07 | [Default route](step-07-default-route.md) | Gateway, route table |
+| 08 | [Subnet A association](step-08-associate-subnet-a.md) | Subnet A, route table |
+| 09 | [Subnet B association](step-09-associate-subnet-b.md) | Subnet B, route table |
+| 10 | [Security group](step-10-security-group.md) | VPC; set `ssh_cidr` first |
+| 11 | [EC2 IAM role](step-11-iam-role.md) | None |
+| 12 | [SSM policy attachment](step-12-ssm-policy.md) | IAM role |
+| 13 | [Instance profile](step-13-instance-profile.md) | IAM role and policy attachment |
+| 14 | [Amazon Linux AMI lookup](step-14-ami-lookup.md) | Lab files |
+| 15 | [EC2 instance](step-15-ec2-instance.md) | Subnet A, security group, profile, AMI lookup |
+| 16 | [Random suffix](step-16-random-suffix.md) | Random provider |
+| 17 | [S3 bucket](step-17-s3-bucket.md) | Random suffix |
+| 18 | [S3 versioning](step-18-s3-versioning.md) | S3 bucket |
+| 19 | [S3 encryption](step-19-s3-encryption.md) | S3 bucket |
+| 20 | [S3 public-access block](step-20-s3-public-access.md) | S3 bucket |
+| 21 | [ECR repository](step-21-ecr-repository.md) | Random suffix |
 
-For each step, read its `README.md`, then copy its single `.tf` file into `student-workspace`. Example from the workspace directory:
+Each time you add a component file, review the plan before applying. If Terraform reports an error, resolve it before activating the next step.
 
-```bash
-cp ../steps/01-vpc/vpc.tf .
-terraform plan
-terraform apply
-```
+## Clean up
 
-Review the plan before every apply. Continue with `../steps/02-availability-zones/availability-zones.tf`, then proceed in numeric order. If a plan fails, stop and resolve it before adding the next component.
-
-## Cleanup
-
-The final S3 bucket has versioning enabled and refuses force deletion. Remove every object version first if you uploaded anything. The ECR repository removes images on destroy. From the same workspace:
-
-```bash
-terraform destroy
-```
-
-Read the destroy plan, confirm it contains only this lab, and then remove the local workspace if desired. Do not delete the state before destroying the resources.
-
+The S3 bucket has versioning enabled. If you uploaded objects, remove all object versions before destroying the bucket. From this folder, run `terraform destroy` and review the proposed deletions. Keep the state until destruction completes.

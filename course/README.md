@@ -23,14 +23,13 @@ Before applying, confirm Terraform is installed, your EC2 instance has the requi
 
 1. Use an Ubuntu EC2 instance with Terraform installed and an attached IAM instance profile that grants the permissions required by the labs. The AWS provider uses the instance role automatically. Do not store long-lived access keys on the instance.
 2. Start with [Lab 00](../labs/00-basics/README.md). For each AWS lab, copy `terraform.tfvars.example` to `terraform.tfvars` and set the region and project name for your environment.
-3. From each lab workspace, run `terraform init` once. After adding each resource file, run `terraform plan`, review the proposed changes, then run `terraform apply`.
+3. From each lab folder, run `terraform init` once. Activate resource files in order, then run `terraform plan`, review the proposed changes, and run `terraform apply`.
 
 ## Labs
 
 - [00 Basics](../labs/00-basics/README.md): Terraform workflow using the built-in `terraform_data` resource, with no AWS account or billable resources.
 - [01 Foundation](../labs/01-foundation/README.md): 21 incremental steps, from VPC and subnets through EC2, IAM, S3, and ECR. Each step adds one component file to one persistent workspace and state.
-- [02 Application patterns](../labs/02-application/README.md): locals, `for_each`, validation, lifecycle, outputs, and the change / drift exercises built on the foundation.
-- [03 EKS](../labs/03-eks/README.md): 18 incremental steps in a separate workspace, from cluster naming and VPC through IAM, control plane, and managed node group.
+- [02 EKS](../labs/02-eks/README.md): 18 incremental steps in a separate Terraform root, from cluster naming and VPC through IAM, control plane, and managed node group.
 
 ## Learning path
 

@@ -60,11 +60,11 @@ Follow [01-foundation](../labs/01-foundation/README.md). Students copy one resou
 
 ### 8. Application patterns (60 min)
 
-Follow [02-application](../labs/02-application/README.md). Refactor repeated values into locals and collections, change tags, inspect drift, import a pre-existing object in a sandbox, and practice a safe `moved` refactor. Discuss module boundaries, provider aliases, and account/region separation.
+Use the foundation configuration in a disposable copy for the advanced exercises. Refactor repeated values into locals and collections, change tags, inspect drift, import a pre-existing object in a sandbox, and practice a safe `moved` refactor. Discuss module boundaries, provider aliases, and account/region separation.
 
 ### 9. EKS lab (120–180 min, optional)
 
-Follow [03-eks](../labs/03-eks/README.md) in its own workspace. Add cluster naming, network resources, the control-plane role, cluster, node role and its individual policies, then the managed node group. Teach control plane versus worker nodes, subnet tags, endpoint reachability, and cleanup. EKS creation can take many minutes and may fail on quotas, permission boundaries, or capacity. In a live classroom, run a preflight cohort account and have a pre-created fallback recording / plan walkthrough.
+Follow [Lab 02 EKS](../labs/02-eks/README.md) in its own Terraform root. Add cluster naming, network resources, the control-plane role, cluster, node role and its individual policies, then the managed node group. Teach control plane versus worker nodes, subnet tags, endpoint reachability, and cleanup. EKS creation can take many minutes and may fail on quotas, permission boundaries, or capacity. In a live classroom, rehearse with the same account and role and have a fallback plan walkthrough ready.
 
 ### 10. Operations, CI, and capstone (90 min)
 
@@ -86,7 +86,7 @@ Follow [03-eks](../labs/03-eks/README.md) in its own workspace. Add cluster nami
 
 ### In class, before any apply
 
-For AWS labs, start from that lab's `student-workspace` directory after copying `terraform.tfvars.example` to `terraform.tfvars`. Terraform uses the attached EC2 instance role for AWS credentials.
+For AWS labs, run Terraform from the lab's root directory after copying `terraform.tfvars.example` to `terraform.tfvars`. Terraform uses the attached EC2 instance role for AWS credentials. Activate only the numbered `.tf.example` resource files needed for the current stage by copying each one to a `.tf` file in that same directory.
 
 ```bash
 terraform init
