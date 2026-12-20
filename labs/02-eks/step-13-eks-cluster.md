@@ -14,4 +14,6 @@ terraform plan
 terraform apply
 ```
 
-Before planning, add your public address to `terraform.tfvars` as `admin_cidr = "YOUR_PUBLIC_IP/32"`. Validation rejects the example documentation address. EKS creation takes several minutes. Read the plan before applying. Continue to the next numbered step only after this step succeeds.
+Set `admin_cidr` in `terraform.tfvars` to the public IPv4 address your connection uses to reach AWS, with `/32` at the end. Do not use the EC2 instance's private address (for example, `10.x.x.x`); EKS rejects private addresses for `publicAccessCidrs`. To check the instance's public egress IP, run `curl -4 https://checkip.amazonaws.com`, then set `admin_cidr = "THAT_IP/32"`. Keep the endpoint restricted to your address; do not use `0.0.0.0/0`.
+
+After correcting the value, run `terraform plan`, review the changes, and run `terraform apply` again. Continue to the next numbered step only after this step succeeds.

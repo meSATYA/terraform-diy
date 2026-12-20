@@ -30,6 +30,8 @@ Before applying, confirm Terraform is installed, your EC2 instance has the requi
 - [00 Basics](../labs/00-basics/README.md): Terraform workflow using the built-in `terraform_data` resource, with no AWS account or billable resources.
 - [01 Foundation](../labs/01-foundation/README.md): 21 incremental steps, from VPC and subnets through EC2, IAM, S3, and ECR. Each step adds one component file to one persistent workspace and state.
 - [02 EKS](../labs/02-eks/README.md): 18 incremental steps in a separate Terraform root, from cluster naming and VPC through IAM, control plane, and managed node group.
+- [03 Modules](../labs/03-modules/README.md): package the Lab 01 foundation resources as a child module and call it from a root module.
+- [04 Variable types](../labs/04-variable-types/README.md): pass strings, numbers, booleans, lists, sets, maps, objects, and tuples through `terraform.tfvars` and a module call.
 
 ## Learning path
 
