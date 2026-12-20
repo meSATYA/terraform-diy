@@ -1,0 +1,14 @@
+kubeconfig_path = "~/.kube/config"
+kube_context    = "kind-docker-desktop"
+namespace_name  = "terraform-demo"
+app_name        = "web"
+container_image = "nginx:stable-alpine"
+replicas        = 2
+container_port  = 80
+service_port    = 80
+welcome_message = "<h1>Hello from Terraform on kind</h1>"
+
+common_labels = {
+  managed-by = "terraform"
+  course     = "terraform-aws"
+}

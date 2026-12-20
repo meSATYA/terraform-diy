@@ -1,0 +1,20 @@
+resource "kubernetes_service_v1" "web" {
+  metadata {
+    name      = var.app_name
+    namespace = kubernetes_namespace_v1.demo.metadata[0].name
+    labels    = local.app_labels
+  }
+
+  spec {
+    selector = local.app_labels
+
+    port {
+      name        = "http"
+      port        = var.service_port
+      target_port = var.container_port
+      protocol    = "TCP"
+    }
+
+    type = "ClusterIP"
+  }
+}

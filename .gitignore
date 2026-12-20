@@ -11,4 +11,8 @@ override.tf.json
 tfplan
 labs/01-foundation/step-*.tf
 labs/02-eks/step-*.tf
+labs/05-kind-kubernetes/namespace.tf
+labs/05-kind-kubernetes/configmap.tf
+labs/05-kind-kubernetes/deployment.tf
+labs/05-kind-kubernetes/service.tf
 

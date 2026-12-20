@@ -19,10 +19,10 @@ Terraform converts the list written in `terraform.tfvars` to a set because `ssh_
 
 ## Run the lab
 
-From this folder:
+From this folder, create `terraform.tfvars` from the complete commented input example:
 
 ```bash
-cp terraform.tfvars.example terraform.tfvars
+cp variable-examples.tfvars terraform.tfvars
 ```
 
 Set a unique lowercase `project_name`. Keep `ssh_cidrs = []` to disable SSH ingress, or replace it with your public IPv4 CIDR in `/32` form. The AWS provider uses the EC2 instance role for credentials.

@@ -32,6 +32,7 @@ Before applying, confirm Terraform is installed, your EC2 instance has the requi
 - [02 EKS](../labs/02-eks/README.md): 18 incremental steps in a separate Terraform root, from cluster naming and VPC through IAM, control plane, and managed node group.
 - [03 Modules](../labs/03-modules/README.md): package the Lab 01 foundation resources as a child module and call it from a root module.
 - [04 Variable types](../labs/04-variable-types/README.md): pass strings, numbers, booleans, lists, sets, maps, objects, and tuples through `terraform.tfvars` and a module call.
+- [05 Kubernetes on kind](../labs/05-kind-kubernetes/README.md): use Terraform's Kubernetes provider to manage a namespace, ConfigMap, Deployment, and Service on a local kind cluster.
 
 ## Learning path
 
